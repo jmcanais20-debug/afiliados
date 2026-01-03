@@ -1,0 +1,64 @@
+<script>
+  function enviarWhatsApp() {
+    // Captura os dados digitados pelo afiliado
+    const nome = document.getElementById('nome').value;
+    const whatsapp = document.getElementById('whatsapp').value;
+    const email = document.getElementById('email').value;
+
+    // Validação básica dos campos obrigatórios
+    if (!nome || !whatsapp) {
+      alert('Preencha nome e WhatsApp');
+      return;
+    }
+
+    // ==============================
+    // GERAÇÃO AUTOMÁTICA DO CÓDIGO
+    // ==============================
+    // - Remove espaços extras
+    // - Converte para letras maiúsculas
+    // - Remove espaços internos
+    // - Usa os 5 primeiros caracteres do nome
+    // - Soma um número aleatório de 3 dígitos
+    const codigo = nome
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, '')
+      .substring(0, 5) + Math.floor(100 + Math.random() * 900);
+
+    // ==============================
+    // LINK EXCLUSIVO DO AFILIADO
+    // ==============================
+    const linkAfiliado = `https://seudominio.com/?ref=${codigo}`;
+
+    // WhatsApp do administrador (VOCÊ)
+    const numeroAdmin = '555198394329';
+
+    // ==============================
+    // MENSAGEM PARA O ADMIN
+    // ==============================
+    const mensagemAdmin =
+      `📥 Novo afiliado cadastrado%0A%0A` +
+      `Nome: ${nome}%0A` +
+      `WhatsApp: ${whatsapp}%0A` +
+      `E-mail: ${email}%0A` +
+      `Código: ${codigo}%0A` +
+      `Link: ${linkAfiliado}`;
+
+    // Abre WhatsApp do admin
+    window.open(`https://wa.me/${numeroAdmin}?text=${mensagemAdmin}`, '_blank');
+
+    // ==============================
+    // MENSAGEM AUTOMÁTICA PARA O AFILIADO
+    // ==============================
+    const mensagemAfiliado =
+      `Olá ${nome}! 👋%0A%0A` +
+      `Seu cadastro como afiliado TOTAL STREAMING foi concluído com sucesso!%0A%0A` +
+      `🔑 Seu código: ${codigo}%0A` +
+      `🔗 Seu link exclusivo:%0A${linkAfiliado}%0A%0A` +
+      `💰 Comissão: R$ 5,00 por cada cliente que assinar.%0A` +
+      `📌 Comissão válida somente após pagamento confirmado.`;
+
+    // Abre WhatsApp do próprio afiliado
+    window.open(`https://wa.me/55${whatsapp}?text=${mensagemAfiliado}`, '_blank');
+  }
+</script>
